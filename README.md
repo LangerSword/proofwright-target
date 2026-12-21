@@ -1,6 +1,6 @@
 # Night Proof target testbed
 
-A small, deterministic TypeScript library used as the mutation-testing target for Night Proof. It has 25 pure-function modules (validators, formatters, pricing/rounding, date helpers, parsers, string utilities) and a Vitest suite that intentionally leaves a substantial portion of the library uncovered.
+A small, deterministic TypeScript library used as the mutation-testing target for Night Proof. It has 147 pure-function modules across 14 categories (validators, formatters, pricing/rounding, date helpers, parsers, string utilities, collections, math, …) and a Vitest suite (163 tests) that intentionally leaves a substantial portion of the library uncovered: 53.4% line coverage, which yields 367 uncovered units (284 with at least one mutable site).
 
 - No network, timers, randomness or clock reads: every function is deterministic.
 - `npm test` runs the unit suite.
