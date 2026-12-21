@@ -1,0 +1,18 @@
+{
+  "name": "night-proof-target-testbed",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Deterministic sample TS library used as the mutation-testing target for Night Proof.",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@vitest/coverage-v8": "4.1.12",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  }
+}
