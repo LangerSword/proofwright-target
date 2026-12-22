@@ -1,8 +1,8 @@
 {
-  "name": "night-proof-target-testbed",
+  "name": "proofwright-target-testbed",
   "version": "1.0.0",
   "private": true,
-  "description": "Deterministic sample TS library used as the mutation-testing target for Night Proof.",
+  "description": "Deterministic sample TS library used as the mutation-testing target for Proofwright.",
   "type": "module",
   "scripts": {
     "test": "vitest run",
