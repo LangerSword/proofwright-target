@@ -1,5 +1,6 @@
 export function baseName(path: string): string {
-  const normalized = path.replace(/\\/g, '/').replace(/\/+$/, '');
+  let normalized = path.split('\\').join('/');
+  while (normalized.endsWith('/')) normalized = normalized.slice(0, -1);
   const index = normalized.lastIndexOf('/');
   return index === -1 ? normalized : normalized.slice(index + 1);
 }

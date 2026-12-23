@@ -9,7 +9,7 @@ export function fromBinaryString(input: string): string {
     .trim()
     .split(/\s+/)
     .filter((part) => part.length > 0)
-    .map((part) => String.fromCharCode(parseInt(part, 2)))
+    .map((part) => String.fromCharCode(Number.parseInt(part, 2)))
     .join('');
 }
 

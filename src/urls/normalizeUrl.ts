@@ -1,5 +1,7 @@
 export function stripTrailingSlash(url: string): string {
-  return url.replace(/\/+$/, '');
+  let out = url;
+  while (out.endsWith('/')) out = out.slice(0, -1);
+  return out;
 }
 
 export function ensureTrailingSlash(url: string): string {
@@ -12,7 +14,7 @@ export function normalizeSlashes(url: string): string {
 }
 
 export function isRootPath(url: string): boolean {
-  const trimmed = url.replace(/\/+$/, '');
+  const trimmed = stripTrailingSlash(url);
   return trimmed.length === 0 || trimmed === '/';
 }
 

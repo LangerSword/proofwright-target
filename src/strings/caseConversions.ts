@@ -1,10 +1,12 @@
 export function toKebabCase(input: string): string {
-  return input
+  let out = input
     .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
     .replace(/[\s_]+/g, '-')
     .replace(/-+/g, '-')
-    .replace(/^-+|-+$/g, '')
     .toLowerCase();
+  while (out.startsWith('-')) out = out.slice(1);
+  while (out.endsWith('-')) out = out.slice(0, -1);
+  return out;
 }
 
 export function toSnakeCase(input: string): string {

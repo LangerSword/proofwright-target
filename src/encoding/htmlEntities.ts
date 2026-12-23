@@ -21,8 +21,26 @@ export function containsHtmlTag(input: string): boolean {
 }
 
 export function stripHtmlTags(input: string): string {
-  return input
-    .replace(/<[^>]+>/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+  let out = '';
+  let i = 0;
+  while (i < input.length) {
+    const lt = input.indexOf('<', i);
+    if (lt === -1) {
+      out += input.slice(i);
+      break;
+    }
+    const gt = input.indexOf('>', lt + 1);
+    if (gt === -1) {
+      out += input.slice(i);
+      break;
+    }
+    out += input.slice(i, lt);
+    if (gt === lt + 1) {
+      out += '<>';
+      i = gt + 1;
+      continue;
+    }
+    i = gt + 1;
+  }
+  return out.replace(/\s+/g, ' ').trim();
 }

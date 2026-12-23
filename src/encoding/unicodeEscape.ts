@@ -9,7 +9,7 @@ export function escapeNonAscii(input: string): string {
 }
 
 export function unescapeUnicode(input: string): string {
-  return input.replace(/\\u([0-9a-fA-F]{4})/g, (_, hex: string) => String.fromCharCode(parseInt(hex, 16)));
+  return input.replace(/\\u([0-9a-fA-F]{4})/g, (_, hex: string) => String.fromCharCode(Number.parseInt(hex, 16)));
 }
 
 export function asciiRatio(input: string): number {

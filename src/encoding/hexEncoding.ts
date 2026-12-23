@@ -7,7 +7,7 @@ export function toHex(input: string): string {
 export function fromHex(hex: string): string | null {
   if (hex.length % 2 !== 0 || !/^[0-9a-fA-F]*$/.test(hex)) return null;
   const bytes: number[] = [];
-  for (let i = 0; i < hex.length; i += 2) bytes.push(parseInt(hex.slice(i, i + 2), 16));
+  for (let i = 0; i < hex.length; i += 2) bytes.push(Number.parseInt(hex.slice(i, i + 2), 16));
   return new TextDecoder().decode(new Uint8Array(bytes));
 }
 
