@@ -1,5 +1,10 @@
 export function sortLetters(input: string): string {
-  return input.toLowerCase().replace(/[^a-z]/g, '').split('').sort().join('');
+  return input
+    .toLowerCase()
+    .replace(/[^a-z]/g, '')
+    .split('')
+    .sort((a, b) => a.localeCompare(b))
+    .join('');
 }
 
 export function isAnagram(a: string, b: string): boolean {

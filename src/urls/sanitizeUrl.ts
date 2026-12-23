@@ -1,10 +1,11 @@
 export function sanitizeUrlPath(input: string): string {
-  return input
+  let out = input
     .trim()
     .replace(/[^A-Za-z0-9/_-]+/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^[-/]+|[-/]+$/g, '')
-    .toLowerCase();
+    .replace(/-+/g, '-');
+  while (out.length > 0 && (out.startsWith('-') || out.startsWith('/'))) out = out.slice(1);
+  while (out.length > 0 && (out.endsWith('-') || out.endsWith('/'))) out = out.slice(0, -1);
+  return out.toLowerCase();
 }
 
 export function isSafeUrlPath(value: string): boolean {

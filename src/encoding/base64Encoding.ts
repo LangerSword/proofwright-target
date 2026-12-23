@@ -19,5 +19,7 @@ export function isBase64Shape(input: string): boolean {
 
 export function base64Padding(input: string): number {
   if (!isBase64Shape(input)) return 0;
-  return (input.match(/=+$/) ?? [''])[0].length;
+  let pad = 0;
+  for (let i = input.length - 1; i >= 0 && input[i] === '='; i -= 1) pad += 1;
+  return pad;
 }

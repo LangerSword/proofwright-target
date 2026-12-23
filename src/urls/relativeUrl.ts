@@ -4,8 +4,10 @@ export function isRelativeUrl(value: string): boolean {
 
 export function resolveRelative(base: string, rel: string): string {
   if (isRelativeUrl(rel) === false) return rel;
-  const cleanBase = base.replace(/\/+$/, '');
-  const cleanRel = rel.replace(/^\.\//, '').replace(/^\/+/, '');
+  let cleanBase = base;
+  while (cleanBase.endsWith('/')) cleanBase = cleanBase.slice(0, -1);
+  let cleanRel = rel.startsWith('./') ? rel.slice(2) : rel;
+  while (cleanRel.startsWith('/')) cleanRel = cleanRel.slice(1);
   return `${cleanBase}/${cleanRel}`;
 }
 

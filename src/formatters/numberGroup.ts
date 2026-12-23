@@ -14,7 +14,9 @@ export function formatIndianGrouping(value: number): string {
   if (digits.length <= 3) return String(value);
   const last3 = digits.slice(-3);
   const rest = digits.slice(0, -3);
-  const grouped = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',');
+  const groups: string[] = [];
+  for (let i = rest.length; i > 0; i -= 2) groups.unshift(rest.slice(Math.max(0, i - 2), i));
+  const grouped = groups.join(',');
   return `${value < 0 ? '-' : ''}${grouped},${last3}`;
 }
 
