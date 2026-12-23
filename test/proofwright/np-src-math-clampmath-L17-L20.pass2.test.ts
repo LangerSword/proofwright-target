@@ -32,14 +32,24 @@ describe('clampPercent (src/math/clampMath.ts lines 17-20)', () => {
     expect(clampPercent(-1000)).toBe(0);
   });
 
+  it('clamps negative extremes (Number.MIN_SAFE_INTEGER, Number.MIN_VALUE negative) to 0', () => {
+    expect(clampPercent(Number.MIN_SAFE_INTEGER)).toBe(0);
+    expect(clampPercent(-Number.MIN_VALUE)).toBe(0);
+  });
+
   it('at exactly 0 does not take line 18 and returns 0 via line 20', () => {
     const result = clampPercent(0);
     expect(result).toBe(0);
     expect(Object.is(result, 0)).toBe(true);
   });
 
+  // Signed-zero separator for the line 18 mutant (< -> <=):
+  // original: -0 < 0 is false, falls through to line 20 and returns value (-0);
+  // mutant:   -0 <= 0 is true, returns literal 0 (+0).
+  // Vitest toBe uses Object.is, so this fails on the mutant.
   it('returns -0 unchanged for -0 (line 18 false, line 20 returns value)', () => {
     const result = clampPercent(-0);
+    expect(result).toBe(-0);
     expect(Object.is(result, -0)).toBe(true);
     expect(Object.is(result, 0)).toBe(false);
   });
@@ -57,8 +67,10 @@ describe('clampPercent (src/math/clampMath.ts lines 17-20)', () => {
     expect(clampPercent(99.5)).toBe(99.5);
   });
 
+  // Exact boundary for the line 19 comparison (value === 100).
   it('at exactly 100 does not take line 19 and returns 100', () => {
     expect(clampPercent(100)).toBe(100);
+    expect(Object.is(clampPercent(100), 100)).toBe(true);
   });
 
   it('one step above 100 (101) returns 100 via line 19', () => {
@@ -73,7 +85,17 @@ describe('clampPercent (src/math/clampMath.ts lines 17-20)', () => {
     expect(clampPercent(1e6)).toBe(100);
   });
 
+  it('returns 100 for Number.MAX_VALUE via line 19', () => {
+    expect(clampPercent(Number.MAX_VALUE)).toBe(100);
+  });
+
   it('returns a mid-range in-unit value (0.25) unchanged via line 20', () => {
     expect(clampPercent(0.25)).toBe(0.25);
+  });
+
+  it('returns finite values strictly between 0 and 100 unchanged via line 20', () => {
+    expect(clampPercent(0.0001)).toBe(0.0001);
+    expect(clampPercent(42.75)).toBe(42.75);
+    expect(clampPercent(99.999999)).toBe(99.999999);
   });
 });
